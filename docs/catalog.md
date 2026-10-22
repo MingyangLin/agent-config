@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [简体中文首页](../README.zh-CN.md)
 
-Inventory date: 2026-10-22. `manifest.json` is a repository-specific catalog, not
+`manifest.json` is a repository-specific catalog, not
 a client configuration format or a complete dependency lock.
 
 ## Local components

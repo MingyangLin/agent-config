@@ -12,17 +12,18 @@ Do not include unrelated local changes.
 - Never export an entire Agent home directory or commit credentials and runtime data.
 - Do not change a user's permissions, overwrite configuration, or enable hooks as a side effect of validation.
 
-Run `python scripts/check.py` and `python -m unittest discover -s tests -v`.
-Before committing or pushing, also run `python scripts/check_public.py --history`.
-This scans public worktree files, staged blobs, and reachable local Git objects;
-findings show locations and rule names without echoing matched values. Pattern
-checks are a supplement to reviewing the exact diff, not proof that all secrets
-have been detected. Never copy real API keys, access/refresh tokens, authentication
-files, private endpoints, or private runtime values into examples. Use explicit
-placeholders and configure credentials separately on the local machine.
+Validate changed components locally and update the scope in `docs/verification.md`.
+Validation tools and fixtures need not be published with this configuration collection.
+Before committing or pushing, review the exact diff, staged files, and Git history
+for credentials and personal information. Keep collection dates and personal
+environment metadata out of public files. Secret scanning supplements manual
+review; it does not prove all secrets have been detected. Never copy real API
+keys, access/refresh tokens, authentication files, private endpoints, or private
+runtime values into examples. Use explicit placeholders and configure credentials
+separately on the local machine.
 If a secret is found in history, stop publication and address the history and
 credential exposure before pushing; deleting only the current file is insufficient.
-Run skill behavior checks separately using `tests/skills/commit-message.md`.
+Check skill behavior through actual Agent invocations before claiming it verified.
 
 When Codex contributes, use a commit trailer:
 

@@ -45,7 +45,6 @@ differ. `uv tool dir` helps locate the tool storage. Verify the chosen interpret
 From the repository root, replace the interpreter placeholder with its actual path:
 
 ```powershell
-python scripts/check.py
 python scripts/prepare_codex.py --codex-home "$HOME/.codex" --serena-python "<Serena environment>/Scripts/python.exe" --output dist/codex
 ```
 
@@ -107,8 +106,10 @@ client UI, with account authorization completed separately.
 Restart/reconnect the relevant client and MCP process. Check Serena project
 activation and a harmless semantic read on a disposable project. Exercise
 SessionStart, a reminder event, reset after a Serena tool call, and SessionEnd
-before marking hooks verified. Use the [skill behavior matrix](../tests/skills/commit-message.md)
-to check commit-message without changing Git state.
+before marking hooks verified. Check commit-message against staged and unstaged
+changes, untracked-only and clean repositories, conflicts, output formatting,
+and language instructions. Compare Git state before and after each invocation;
+the skill must not change it.
 
 The helper tests are not a replacement for these end-to-end checks. For a new
 computer, follow the same component choices; for a different Agent, first add

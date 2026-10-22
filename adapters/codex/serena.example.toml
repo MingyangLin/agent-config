@@ -1,0 +1,9 @@
+# Requires serena-agent==1.7.0 installed with uv tool and available on PATH.
+# This fragment contains no credentials, project trust entries, or permission defaults.
+[mcp_servers.serena]
+command = "serena"
+args = ["start-mcp-server", "--project-from-cwd", "--context=codex"]
+startup_timeout_sec = 15
+
+[mcp_servers.serena.tools.replace_in_files]
+approval_mode = "approve"

@@ -17,3 +17,15 @@ history.jsonl
 sessions/
 archived_sessions/
 memories/
+# Local credentials and unredacted client configuration
+config.toml
+credentials.json
+credentials.*.json
+token.json
+tokens.json
+secrets/
+.ssh/
+*.pem
+*.key
+*.p12
+*.pfx

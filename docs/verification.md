@@ -7,7 +7,8 @@ performed.
 | Check | Scope | Status |
 | --- | --- | --- |
 | `python scripts/check.py` | Manifest required fields, component paths, TOML parsing, normalized import fingerprints, local Markdown links | Passed, 13 components |
-| `python -m unittest discover -s tests -v` | Output isolation, existing-file protection, final path generation/quoting, wrapper UTF-8 and exit/error behavior | Passed, 8 tests; uses workspace temporary directories and stub Serena |
+| `python -m unittest discover -s tests -v` | Output isolation, file protection, paths, hook behavior, public-data detection and redacted findings | Passed, 11 tests; uses workspace temporary directories and stub Serena |
+| `python scripts/check_public.py --history` | Worktree files, staged blobs and objects reachable from all local refs; configured credential/path patterns | Passed before publication; reports no matched values |
 | Preparation CLI | Generated review files under ignored `dist/codex`, using the existing Serena interpreter path | Passed; current Codex configuration was not modified |
 | Local import comparison | commit-message and wrapper vs local source files | Imported without content edits; fingerprints in manifest |
 | `quick_validate.py skills/commit-message` | Installed skill-creator format validator, run with Serena's Python environment | Passed |

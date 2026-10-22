@@ -1,0 +1,13 @@
+# Optional preferences observed on 2026-10-22. Review model/account availability.
+# Merge selected keys into your config.toml; this is not a complete replacement.
+personality = "pragmatic"
+model = "gpt-6.1-sol"
+model_reasoning_effort = "medium"
+
+[features]
+memories = true
+hooks = true
+
+[memories]
+generate_memories = true
+use_memories = true

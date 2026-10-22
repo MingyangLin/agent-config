@@ -1,0 +1,84 @@
+# Component catalog
+
+[Home](../README.md) · [简体中文首页](../README.zh-CN.md)
+
+Inventory date: 2026-10-22. `manifest.json` is a repository-specific catalog, not
+a client configuration format or a complete dependency lock.
+
+## Local components
+
+- **commit-message**: local maintained skill, included unchanged. Its instructions
+  distinguish staged, unstaged, and explicitly included untracked files; the
+  default output is an English Conventional Commit. Earlier external ancestry
+  is not recorded; see [provenance](../skills/commit-message/PROVENANCE.md).
+- **serena-utf8-hook**: local wrapper around Serena's hook CLI implementation.
+  Changes stream encoding and records exceptions; it does not implement Serena's
+  reminder policy. See [hook notes](../hooks/serena/README.md).
+
+## Third-party skills
+
+| Skill | Upstream location | Local evidence | Public treatment |
+| --- | --- | --- | --- |
+| canvas-design | [anthropics/skills](https://github.com/anthropics/skills/tree/dbd4588f9e1033efb41dad4bef2f7947c8993d44/skills/canvas-design) | SKILL.md matches this revision; local Apache-2.0 license | Reference only |
+| doc-coauthoring | [anthropics/skills](https://github.com/anthropics/skills/tree/dbd4588f9e1033efb41dad4bef2f7947c8993d44/skills/doc-coauthoring) | SKILL.md matches; no local per-skill license file | Reference only; review upstream terms |
+| docx | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/docx) | Local proprietary license; installed revision unknown | Payload excluded |
+| humanizer | [blader/humanizer](https://github.com/blader/humanizer) | Local version 2.8.2, MIT; current upstream differs | Reference only; historical base unresolved |
+| ml-paper-writing | [Orchestra-Research/AI-Research-SKILLs](https://github.com/Orchestra-Research/AI-Research-SKILLs/tree/773a52944ba4747a18bd4ae9ade53fff041adcbc/20-ml-paper-writing/ml-paper-writing) | SKILL.md matches this revision; header declares MIT | Reference only; supporting asset terms not audited |
+| hatch-pet | [openai/skills](https://github.com/openai/skills/tree/main/skills/.curated/hatch-pet) | SKILL.md blob matches; local Apache-2.0 license; explicitly disabled | Reference only; do not re-enable by default |
+
+Source comparisons normalize CRLF to LF and compare Git blob hashes of
+`SKILL.md`. They establish content correspondence, not the original installation
+date/commit or equivalence of scripts, fonts, templates, and references.
+
+The OpenAI skills catalog currently marks itself deprecated and links to its
+successor distribution. Resolve current installation through the official client
+and upstream documentation instead of assuming historical instructions still work.
+
+## MCP and runtime integrations
+
+- [Serena](https://github.com/oraios/serena): installed Python package reports
+  `serena-agent==1.7.0`. The upstream `v1.7.0` tag resolves to
+  `949a27ef1e5fda1a6e7b561e777bcece345c6ffd`; no exact installed Git revision
+  was available. The public template uses PATH instead of local Scoop paths.
+- **node_repl**: local MCP entry points into the desktop application's versioned
+  runtime and depends on client IPC environment variables. Reconfigure through
+  the desktop app; no executable, IPC values, or runtime paths are exported.
+- **turn-ended notification**: local command is desktop-owned. It is recorded as
+  an integration, not distributed as a standalone hook.
+
+## Client-managed skills and plugins
+
+The local `.system` skill directory contains `imagegen`, `openai-docs`,
+`skill-creator`, and `skill-installer`. These remain client-managed.
+
+The local TOML enables these plugin identifiers:
+
+| Marketplace | Enabled plugin IDs |
+| --- | --- |
+| openai-primary-runtime | documents, pdf, spreadsheets, presentations, template-creator |
+| openai-bundled | browser, computer-use, codex-app-tools, unified-computer-use, chrome, code-review, visualize |
+
+These are observed configuration identifiers, not portable package coordinates
+or proof of current account access. Install available equivalents through the
+client's plugin UI; reconnect external accounts separately. Do not copy plugin
+caches into this repository.
+
+Other cached package directories were present for GitHub, Gmail, Google Calendar,
+Google Contacts, Google Drive, Linear, OpenAI Developers, OpenAI Templates,
+Plugin Management, Sites, Slack, Work Pets, and writing style. Cache presence alone
+does not establish that a plugin is enabled or its service is connected; these
+are discovery notes, not an installation list.
+
+## Selected preferences and exclusions
+
+The optional preference fragment records pragmatic personality, medium reasoning,
+model `gpt-6.1-sol`, and enabled memories/hooks. Model names and feature support
+must be checked against the target account and client version.
+
+Observed UI preferences: steps/commands conversation detail, inline reviews,
+queued follow-ups, ambient suggestions, visible context usage, confetti enabled,
+and pointer cursors disabled. Set UI preferences manually if still supported.
+
+Project trust grants, sandbox/approval choices, writable roots, desktop executable
+paths, appearance palettes, hooks approval state, plugin cache locations, account
+connections, and all session/memory data are intentionally not exported.

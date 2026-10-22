@@ -31,4 +31,5 @@ When Codex contributes, use a commit trailer:
 Co-authored-by: Codex <noreply@openai.com>
 ```
 
-Keep the human author identity configured in Git. Do not claim tests that were not run.
+Use the human author's public attribution identity; keep private email addresses
+out of published commits. Do not claim tests that were not run.

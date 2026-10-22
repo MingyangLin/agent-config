@@ -38,8 +38,7 @@ agent-config/
 ├── skills/                 # 本地维护的技能内容
 ├── hooks/                  # 包装脚本与集成说明
 ├── adapters/codex/         # 可选的客户端专属 TOML 片段
-├── scripts/                # 离线配置准备与清单检查
-├── tests/                  # 辅助脚本测试和 skill 行为验证矩阵
+├── scripts/                # 离线配置准备
 ├── docs/                   # 目录、配置、兼容性和验证记录
 ├── THIRD_PARTY_NOTICES.md
 └── LICENSE
@@ -54,7 +53,6 @@ Skills 描述工作流，MCP 配置连接外部服务，hooks 响应客户端事
 Serena 有独立的运行环境要求。离线准备脚本生成可审阅的文件，不安装依赖，也不合并当前配置：
 
 ```powershell
-python scripts/check.py
 python scripts/prepare_codex.py --codex-home "$HOME/.codex" --serena-python "<Serena environment>/Scripts/python.exe" --output dist/codex
 ```
 
@@ -64,9 +62,11 @@ hooks 为可选项。第三方 skills 的上游链接及可用的固定版本见
 
 ## 当前状态与开发
 
-配置盘点日期为 **2026-10-22**。静态检查和辅助脚本测试结果见
+静态检查和辅助脚本测试结果见
 [验证记录](docs/verification.md)；全新 Codex 安装和 Agent 实际调用 skill 的行为尚未验证。
 [兼容性表](docs/compatibility.md) 区分内容可复用性和客户端实测状态。
+
+验证工具和测试数据在本地维护，不随配置集合发布；修改组件后仍需重新验证。
 
 功能开发使用 `codex/<feature>` 分支，检查后合并。Codex 参与的提交可添加
 `Co-authored-by`，具体见[贡献说明](CONTRIBUTING.md)。

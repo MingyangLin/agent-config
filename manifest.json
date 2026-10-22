@@ -1,6 +1,5 @@
 {
   "schema_version": 1,
-  "observed_on": "2026-10-22",
   "baseline": {
     "client": "Codex desktop and CLI on Windows",
     "cli_version": "0.163.0",

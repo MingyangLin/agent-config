@@ -1,4 +1,4 @@
-# Optional preferences observed on 2026-10-22. Review model/account availability.
+# Optional preferences. Review model/account availability.
 # Merge selected keys into your config.toml; this is not a complete replacement.
 personality = "pragmatic"
 model = "gpt-6.1-sol"

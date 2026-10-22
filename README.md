@@ -40,8 +40,7 @@ agent-config/
 ├── skills/                 # Locally maintained skill payloads
 ├── hooks/                  # Local wrappers and integration notes
 ├── adapters/codex/         # Optional client-specific TOML fragments
-├── scripts/                # Offline preparation and catalog checks
-├── tests/                  # Helper tests and manual skill behavior matrix
+├── scripts/                # Offline configuration preparation
 ├── docs/                   # Catalog, setup, compatibility, validation
 ├── THIRD_PARTY_NOTICES.md
 └── LICENSE
@@ -59,7 +58,6 @@ requirements. The offline preparation helper emits reviewable files and never
 installs dependencies or merges a live configuration:
 
 ```powershell
-python scripts/check.py
 python scripts/prepare_codex.py --codex-home "$HOME/.codex" --serena-python "<Serena environment>/Scripts/python.exe" --output dist/codex
 ```
 
@@ -70,11 +68,14 @@ in the [catalog](docs/catalog.md); their installation is separate.
 
 ## Status and development
 
-The configuration was inventoried on **2026-10-22**. Static validation and helper
-tests are documented in [verification](docs/verification.md); a fresh Codex
+Static validation and helper tests are summarized in
+[verification](docs/verification.md); a fresh Codex
 installation and Agent-driven skill behavior remain unverified. The
 [compatibility table](docs/compatibility.md) separates component portability
 from actual client validation.
+
+Validation tools and fixtures are maintained locally rather than published
+in this configuration collection. Revalidate affected components after changes.
 
 Develop focused changes on `codex/<feature>` branches and merge after checks.
 Codex contributions may use a `Co-authored-by` trailer; see [contributing](CONTRIBUTING.md).

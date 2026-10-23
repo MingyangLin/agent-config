@@ -11,6 +11,7 @@
 | 组件 | 用途 | 收录方式 |
 | --- | --- | --- |
 | [Commit Message](docs/commit-message.md) | 只读检查 Git 修改并生成提交消息 | 收录本地维护的 skill |
+| [Project Hygiene](skills/project-hygiene/SKILL.md) | 优先遵守项目约定，整理文件、清理临时产物，并返回文件变更与保留清单 | 收录本地维护的英文 skill |
 | [Serena MCP](adapters/codex/serena.example.toml) | 使用上游 Serena 提供语义代码工具 | 收录配置片段，上游单独安装 |
 | [Serena hooks](hooks/serena/README.md) | UTF-8 包装与 Codex 生命周期、提醒事件接线 | 收录包装脚本，策略仍由上游实现 |
 | [Codex 偏好](adapters/codex/preferences.example.toml) | 部分模型、记忆和工作流偏好 | 可选配置片段 |

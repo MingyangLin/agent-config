@@ -30,6 +30,7 @@ def prepare(output, codex_home, serena_python):
         raise ValueError("Serena Python interpreter does not exist")
     output.mkdir(parents=True, exist_ok=True)
     shutil.copytree(ROOT / 'skills/commit-message', output / 'skills/commit-message')
+    shutil.copytree(ROOT / 'skills/project-hygiene', output / 'skills/project-hygiene')
     wrapper = codex_home / 'hook-scripts/serena-hook-entry.py'
     (output / 'hook-scripts').mkdir()
     shutil.copyfile(ROOT / 'hooks/serena/serena-hook-entry.py',

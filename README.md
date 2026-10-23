@@ -11,6 +11,7 @@ The current baseline is Codex on Windows; other clients are not yet validated.
 | Component | Purpose | Distribution |
 | --- | --- | --- |
 | [Commit Message](docs/commit-message.md) | Inspect Git changes and draft a commit message without changing the repository | Included local skill |
+| [Project Hygiene](skills/project-hygiene/SKILL.md) | Follow project rules, organize files, clean disposable outputs, and report file changes | Included local skill |
 | [Serena MCP](adapters/codex/serena.example.toml) | Semantic code tools using the upstream Serena server | Configuration fragment; install upstream separately |
 | [Serena hooks](hooks/serena/README.md) | UTF-8 wrapper and Codex lifecycle/reminder wiring | Wrapper included; policy implemented upstream |
 | [Codex preferences](adapters/codex/preferences.example.toml) | Selected model, memory, and workflow preferences | Optional fragment |

@@ -29,6 +29,46 @@
       }
     },
     {
+      "id": "project-hygiene",
+      "kind": "skill",
+      "origin": "local-maintained",
+      "upstream": null,
+      "revision": null,
+      "license": "MIT",
+      "license_evidence": "LICENSE (repository-maintained content)",
+      "distribution": "included",
+      "path": "skills/project-hygiene",
+      "local_changes": [
+        "Authored English workflow for architecture-aware placement and task-scoped cleanup under project rules",
+        "Added file-level handoff, candidate dispositions, dry-run boundaries, and reference-check caveats"
+      ],
+      "verification": {
+        "level": "static-and-preparation-checks",
+        "scope": "Skill format and metadata validation; offline preparation copy and nonempty-output protection; independent Agent behavior and automatic selection unverified"
+      },
+      "fingerprints": {
+        "skills/project-hygiene/SKILL.md": "4a0d6b24aa011ca674ec80cee89c75024e54b625166abcf9806217a3a08a606b",
+        "skills/project-hygiene/agents/openai.yaml": "3e0563dcb9a3393ef566e632ec6a5f8888ea4503ee2136e74423fc02203f4880"
+      },
+      "design_references": [
+        {
+          "url": "https://github.com/asyrafhussin/agent-skills/blob/main/skills/project-docs/SKILL.md",
+          "use": "Conceptual reference for candidate dispositions; no content vendored",
+          "revision": null
+        },
+        {
+          "url": "https://github.com/CRangelP/codebase-cleanup/blob/main/SKILL.md",
+          "use": "Conceptual reference for entry-point checks and observed-result reporting; no content vendored",
+          "revision": null
+        },
+        {
+          "url": "https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md",
+          "use": "Conceptual reference for explicit output contracts; no content vendored",
+          "revision": null
+        }
+      ]
+    },
+    {
       "id": "serena",
       "kind": "mcp",
       "origin": "upstream",

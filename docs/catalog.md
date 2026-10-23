@@ -7,6 +7,21 @@ a client configuration format or a complete dependency lock.
 
 ## Local components
 
+- **project-hygiene**: locally authored skill for architecture-aware file placement
+  and cleanup of disposable task outputs within project development and management
+  rules, which take precedence over its defaults. Preserves maintained tests, deliverables,
+  user files, and needed diagnostics. Supports automatic selection and explicit
+  invocation; it is not an after-edit hook or background watcher.
+  Instructions and UI metadata are in English; the handoff follows the user's
+  language and identifies file actions, retained candidates, and verification.
+  Design references include the disposition ledger in
+  [project-docs](https://github.com/asyrafhussin/agent-skills/blob/main/skills/project-docs/SKILL.md),
+  entry-point checks and result reporting in
+  [codebase-cleanup](https://github.com/CRangelP/codebase-cleanup/blob/main/SKILL.md),
+  and explicit output contracts in
+  [Anthropic skill-creator](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md).
+  These are conceptual references, not vendored instructions or dependencies;
+  their full workflows, Git automation, and approval policies are not adopted.
 - **commit-message**: local maintained skill, included unchanged. Its instructions
   distinguish staged, unstaged, and explicitly included untracked files; the
   default output is an English Conventional Commit. Earlier external ancestry

@@ -10,6 +10,7 @@ fixtures are kept locally; changes require revalidation of the affected scope.
 | UTF-8 hook wrapper | Unicode handling, policy exit codes, and exception logging passed tests with a stub Serena module |
 | Public-data review | Configured credential patterns passed checks across public files, staged blobs and reachable local history; exact local credential comparison also passed without printing values |
 | Commit-message format | Skill format validation passed; Agent behavior remains pending |
+| Project-hygiene | See component manifest for format and preparation checks; independent Agent behavior and automatic selection remain unverified |
 | Source attribution | Selected upstream instruction files matched; scope and unknowns are recorded per component |
 | Live integration | Fresh Codex configuration loading, real hook delivery, and complete environment setup remain pending |
 

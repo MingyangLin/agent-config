@@ -52,17 +52,23 @@ If you use `CODEX_HOME`, supply that directory instead. Output must be empty and
 separate from both the supplied target home and the current Codex home. The
 script refuses an existing nonempty directory and never writes to the target home.
 
-It prepares a skill directory, hook wrapper, `hooks.json`, and three TOML
+It prepares the commit-message and project-hygiene skill directories, a hook wrapper, `hooks.json`, and three TOML
 fragments. Generated commands reference the **final target home**, not `dist`.
 
 ## 3. Adopt selected files
 
 Back up each existing destination before changing it. These steps are manual:
 
-1. Copy the prepared `skills/commit-message/` to the configured skill directory.
+1. Copy the selected prepared `skills/commit-message/` and/or `skills/project-hygiene/`
+   to the configured skill directory.
    The observed setup uses `~/.codex/skills/`; confirm the current client's
    discovery path in [official skills guidance](https://learn.chatgpt.com/docs/build-skills).
    Stop if the destination exists; compare it rather than overwrite local edits.
+   Project Hygiene can be selected automatically or invoked with `$project-hygiene`.
+   It guides file placement during work and cleanup before handoff; installation
+   alone does not guarantee invocation on every edit. A mandatory workflow needs
+   an explicit instruction in the applicable Agent/project instructions, adopted
+   separately; no global instructions or hooks are changed by preparation.
 2. Merge `serena.toml` into the target `config.toml`. Do not duplicate an existing
    `[mcp_servers.serena]` table. Ensure `serena` and `serena-hooks` are on the
    PATH inherited by the desktop client.

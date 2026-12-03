@@ -3,10 +3,31 @@
   "baseline": {
     "client": "Codex desktop and CLI on Windows",
     "cli_version": "0.163.0",
-    "uv_version": "0.13.5",
+    "uv_version": "0.13.12",
     "note": "Observed versions, not a complete dependency lock. No live settings are overwritten."
   },
   "components": [
+    {
+      "id": "response-style",
+      "kind": "instructions",
+      "origin": "local-maintained",
+      "upstream": null,
+      "revision": null,
+      "license": "MIT",
+      "license_evidence": "LICENSE (repository-maintained content)",
+      "distribution": "included",
+      "path": "instructions",
+      "local_changes": [
+        "Authored four English response style rules for reuse across agents"
+      ],
+      "verification": {
+        "level": "content-checked",
+        "scope": "Compared with local Codex instructions and checked the four rules in the ChatGPT and Codex Cloud custom instruction editors"
+      },
+      "fingerprints": {
+        "instructions/response-style.md": "bb2630845b4d6d8a15508c3c5420ef6cc9f03108520f0f4ea81a625aea68b7ed"
+      }
+    },
     {
       "id": "commit-message",
       "kind": "skill",
@@ -47,8 +68,8 @@
         "scope": "Skill format and metadata validation; offline preparation copy and nonempty-output protection; independent Agent behavior and automatic selection unverified"
       },
       "fingerprints": {
-        "skills/project-hygiene/SKILL.md": "4a0d6b24aa011ca674ec80cee89c75024e54b625166abcf9806217a3a08a606b",
-        "skills/project-hygiene/agents/openai.yaml": "3e0563dcb9a3393ef566e632ec6a5f8888ea4503ee2136e74423fc02203f4880"
+        "skills/project-hygiene/SKILL.md": "e9cf52a51796ef4f15e6183b5e41fe33133eda04445676784125b51d86a2b5fb",
+        "skills/project-hygiene/agents/openai.yaml": "50f3f05dc91613ab37019fb6a1d1847ed42078e94b0e1250953f1f22acbecf0a"
       },
       "design_references": [
         {

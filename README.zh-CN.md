@@ -10,6 +10,7 @@
 
 | 组件 | 用途 | 收录方式 |
 | --- | --- | --- |
+| [回答风格](instructions/response-style.md) | 直接回答，指出具体错误，说明不确定之处 | 将四条英文规则复制到自定义指令或现有的 Agent 指令文件中 |
 | [Commit Message](docs/commit-message.md) | 只读检查 Git 修改并生成提交消息 | 收录本地维护的 skill |
 | [Project Hygiene](skills/project-hygiene/SKILL.md) | 优先遵守项目约定，整理文件、清理临时产物，并返回文件变更与保留清单 | 收录本地维护的英文 skill |
 | [Serena MCP](adapters/codex/serena.example.toml) | 使用上游 Serena 提供语义代码工具 | 收录配置片段，上游单独安装 |
@@ -36,6 +37,7 @@ skills、服务器、插件和素材的许可；各组件仍遵循自己的条�
 ```text
 agent-config/
 ├── manifest.json           # 组件来源及已观察到的版本
+├── instructions/           # 可跨 Agent 复用的指令
 ├── skills/                 # 本地维护的技能内容
 ├── hooks/                  # 包装脚本与集成说明
 ├── adapters/codex/         # 可选的客户端专属 TOML 片段
@@ -69,8 +71,8 @@ hooks 为可选项。第三方 skills 的上游链接及可用的固定版本见
 
 验证工具和测试数据在本地维护，不随配置集合发布；修改组件后仍需重新验证。
 
-功能开发使用 `codex/<feature>` 分支，检查后合并。Codex 参与的提交可添加
-`Co-authored-by`，具体见[贡献说明](CONTRIBUTING.md)。
+常规改动直接提交到当前分支，大改动再单开分支。每次提交前都要检查敏感信息，
+包括个人信息和密钥。代码审查与合并由维护者操作。具体见[贡献说明](CONTRIBUTING.md)。
 
 ## 参考
 

@@ -13,6 +13,6 @@ Do not equate a matching hook name across clients with compatible payloads,
 tool matchers, blocking decisions, or exit-code interpretation. Translate and
 test each adapter independently.
 
-Observed tools: Codex CLI 0.163.0, uv 0.13.5, Serena 1.7.0.
+Observed tools: Codex CLI 0.163.0, uv 0.13.12, Serena 1.7.0.
 These are observations rather than a complete environment lock or a claim that
 newer versions are supported.

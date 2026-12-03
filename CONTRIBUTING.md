@@ -1,8 +1,8 @@
 # Contributing
 
-Use focused branches such as `codex/config-catalog`, `codex/codex-adapter`,
-or `codex/skill-<name>`. Merge after reviewing the diff and validation results.
-Do not include unrelated local changes.
+Commit routine changes on the current branch. Use a focused `codex/<feature>`
+branch for substantial changes or when requested. Keep commits focused and
+leave code review and merging to the maintainer.
 
 - Write English documentation first and update `README.zh-CN.md` when public behavior changes.
 - Register new components in `manifest.json`: upstream URL, revision, license evidence,
@@ -14,16 +14,20 @@ Do not include unrelated local changes.
 
 Validate changed components locally and update the scope in `docs/verification.md`.
 Validation tools and fixtures need not be published with this configuration collection.
-Before committing or pushing, review the exact diff, staged files, and Git history
-for credentials and personal information. Keep collection dates and personal
-environment metadata out of public files. Secret scanning supplements manual
-review; it does not prove all secrets have been detected. Never copy real API
-keys, access/refresh tokens, authentication files, private endpoints, or private
-runtime values into examples. Use explicit placeholders and configure credentials
-separately on the local machine.
+Check skill behavior through actual Agent invocations before claiming it verified.
+
+## Privacy checks before every commit
+
+1. Inspect the staged filenames and the full staged diff, including new files. Inspect binary files and their metadata separately if any are staged.
+2. Run a local secret and personal-data scanner against the Git index. In the maintainer's checkout, `python -B local/validation/scripts/check_public.py --history` also checks reachable history. Other checkouts need an equivalent scanner.
+3. Check for API keys, tokens, passwords, private keys, personal contact details, identifying paths, private endpoints, and account or session data. Review the proposed commit message, trailers, and both Git identities. Use the established public attribution identity.
+4. If anything sensitive is present or a check fails, stop. Remove or replace the sensitive material, restage, and check the final contents again. Report findings without printing their values.
+
+Before pushing, check the history that would be published, including author
+metadata. Keep collection dates and personal environment metadata out of public
+files. Configure credentials separately on the local machine.
 If a secret is found in history, stop publication and address the history and
 credential exposure before pushing; deleting only the current file is insufficient.
-Check skill behavior through actual Agent invocations before claiming it verified.
 
 When Codex contributes, use a commit trailer:
 

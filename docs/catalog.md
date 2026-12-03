@@ -71,7 +71,7 @@ The local TOML enables these plugin identifiers:
 | Marketplace | Enabled plugin IDs |
 | --- | --- |
 | openai-primary-runtime | documents, pdf, spreadsheets, presentations, template-creator |
-| openai-bundled | browser, computer-use, codex-app-tools, unified-computer-use, chrome, code-review, visualize |
+| openai-bundled | browser, computer-use, codex-app-tools, unified-computer-use, chrome, visualize |
 
 These are observed configuration identifiers, not portable package coordinates
 or proof of current account access. Install available equivalents through the
@@ -86,13 +86,13 @@ are discovery notes, not an installation list.
 
 ## Selected preferences and exclusions
 
-The optional preference fragment records pragmatic personality, medium reasoning,
-model `gpt-6.1-sol`, and enabled memories/hooks. Model names and feature support
-must be checked against the target account and client version.
+The optional preference fragment selects `gpt-6.2-astra` with `xhigh` reasoning,
+the default service tier, and a pragmatic tone. It enables memories and hooks
+and disables automatic daemon startup. Check model availability in the target client.
 
-Observed UI preferences: steps/commands conversation detail, inline reviews,
-queued follow-ups, ambient suggestions, visible context usage, confetti enabled,
-and pointer cursors disabled. Set UI preferences manually if still supported.
+The desktop client opens local URLs in its in-app browser and other links in an
+external browser. It prompts before browser downloads and displays context usage
+and ambient suggestions. Set these preferences in the desktop client.
 
 Project trust grants, sandbox/approval choices, writable roots, desktop executable
 paths, appearance palettes, hooks approval state, plugin cache locations, account

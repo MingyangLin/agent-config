@@ -1,10 +1,12 @@
 # Optional preferences. Review model/account availability.
 # Merge selected keys into your config.toml; this is not a complete replacement.
 personality = "pragmatic"
-model = "gpt-6.1-sol"
-model_reasoning_effort = "medium"
+model = "gpt-6.2-astra"
+model_reasoning_effort = "xhigh"
+service_tier = "default"
 
 [features]
+daemon_auto_start = false
 memories = true
 hooks = true
 

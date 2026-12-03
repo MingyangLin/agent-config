@@ -80,8 +80,9 @@ from actual client validation.
 Validation tools and fixtures are maintained locally rather than published
 in this configuration collection. Revalidate affected components after changes.
 
-Develop focused changes on `codex/<feature>` branches and merge after checks.
-Codex contributions may use a `Co-authored-by` trailer; see [contributing](CONTRIBUTING.md).
+Commit routine changes on the current branch and use a separate branch for
+substantial changes. Every commit requires a privacy check. The maintainer
+handles code review and merging. See [contributing](CONTRIBUTING.md).
 
 ## References
 

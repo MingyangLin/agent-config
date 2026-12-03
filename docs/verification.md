@@ -5,6 +5,7 @@ fixtures are kept locally; changes require revalidation of the affected scope.
 
 | Component / check | Result and limits |
 | --- | --- |
+| Response style | The file matches the local Codex instructions after newline normalization. The same four rules were saved in ChatGPT and Codex Cloud. Response behavior across agents was not tested. |
 | Catalog and examples | Component fields, paths, TOML syntax, import fingerprints, and local documentation links passed checks |
 | Preparation helper | Output isolation, existing-file protection, final-path generation and quoting passed local tests |
 | UTF-8 hook wrapper | Unicode handling, policy exit codes, and exception logging passed tests with a stub Serena module |

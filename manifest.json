@@ -8,6 +8,27 @@
   },
   "components": [
     {
+      "id": "response-style",
+      "kind": "instructions",
+      "origin": "local-maintained",
+      "upstream": null,
+      "revision": null,
+      "license": "MIT",
+      "license_evidence": "LICENSE (repository-maintained content)",
+      "distribution": "included",
+      "path": "instructions",
+      "local_changes": [
+        "Authored four English response style rules for reuse across agents"
+      ],
+      "verification": {
+        "level": "content-checked",
+        "scope": "Compared with local Codex instructions and checked the four rules in the ChatGPT and Codex Cloud custom instruction editors"
+      },
+      "fingerprints": {
+        "instructions/response-style.md": "bb2630845b4d6d8a15508c3c5420ef6cc9f03108520f0f4ea81a625aea68b7ed"
+      }
+    },
+    {
       "id": "commit-message",
       "kind": "skill",
       "origin": "local-maintained",

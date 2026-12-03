@@ -10,6 +10,7 @@ The current baseline is Codex on Windows; other clients are not yet validated.
 
 | Component | Purpose | Distribution |
 | --- | --- | --- |
+| [Response style](instructions/response-style.md) | Give direct answers, correct errors, and state uncertainty | Copy the four rules into custom instructions or an existing agent instruction file |
 | [Commit Message](docs/commit-message.md) | Inspect Git changes and draft a commit message without changing the repository | Included local skill |
 | [Project Hygiene](skills/project-hygiene/SKILL.md) | Follow project rules, organize files, clean disposable outputs, and report file changes | Included local skill |
 | [Serena MCP](adapters/codex/serena.example.toml) | Semantic code tools using the upstream Serena server | Configuration fragment; install upstream separately |
@@ -38,6 +39,7 @@ settings from the local machine are not applied as public defaults.
 ```text
 agent-config/
 ├── manifest.json           # Component provenance and observed versions
+├── instructions/           # Reusable instructions for agents
 ├── skills/                 # Locally maintained skill payloads
 ├── hooks/                  # Local wrappers and integration notes
 ├── adapters/codex/         # Optional client-specific TOML fragments

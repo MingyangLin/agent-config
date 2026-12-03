@@ -10,6 +10,7 @@
 
 | 组件 | 用途 | 收录方式 |
 | --- | --- | --- |
+| [回答风格](instructions/response-style.md) | 直接回答，指出具体错误，说明不确定之处 | 将四条英文规则复制到自定义指令或现有的 Agent 指令文件中 |
 | [Commit Message](docs/commit-message.md) | 只读检查 Git 修改并生成提交消息 | 收录本地维护的 skill |
 | [Project Hygiene](skills/project-hygiene/SKILL.md) | 优先遵守项目约定，整理文件、清理临时产物，并返回文件变更与保留清单 | 收录本地维护的英文 skill |
 | [Serena MCP](adapters/codex/serena.example.toml) | 使用上游 Serena 提供语义代码工具 | 收录配置片段，上游单独安装 |
@@ -36,6 +37,7 @@ skills、服务器、插件和素材的许可；各组件仍遵循自己的条�
 ```text
 agent-config/
 ├── manifest.json           # 组件来源及已观察到的版本
+├── instructions/           # 可跨 Agent 复用的指令
 ├── skills/                 # 本地维护的技能内容
 ├── hooks/                  # 包装脚本与集成说明
 ├── adapters/codex/         # 可选的客户端专属 TOML 片段

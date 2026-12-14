@@ -1,0 +1,3 @@
+interface:
+  display_name: "Project Hygiene"
+  short_description: "Follow project rules, clean artifacts, report file changes"

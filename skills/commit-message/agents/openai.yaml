@@ -1,0 +1,4 @@
+interface:
+  display_name: "Commit Message"
+  short_description: "Summarize changes and draft a commit message"
+  default_prompt: "Use $commit-message to inspect my current Git changes and draft a commit message without committing."

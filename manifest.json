@@ -1,0 +1,364 @@
+{
+  "schema_version": 1,
+  "baseline": {
+    "client": "Codex desktop and CLI on Windows",
+    "cli_version": "0.177.4",
+    "uv_version": "0.13.15",
+    "note": "Observed versions, not a complete dependency lock. No live settings are overwritten."
+  },
+  "components": [
+    {
+      "id": "response-style",
+      "kind": "instructions",
+      "origin": "local-maintained",
+      "upstream": null,
+      "revision": null,
+      "license": "MIT",
+      "license_evidence": "LICENSE (repository-maintained content)",
+      "distribution": "included",
+      "path": "instructions",
+      "local_changes": [
+        "Authored four English response style rules for reuse across agents"
+      ],
+      "verification": {
+        "level": "content-checked",
+        "scope": "Compared with local Codex instructions and checked the four rules in the ChatGPT and Codex Cloud custom instruction editors"
+      },
+      "fingerprints": {
+        "instructions/response-style.md": "bb2630845b4d6d8a15508c3c5420ef6cc9f03108520f0f4ea81a625aea68b7ed"
+      }
+    },
+    {
+      "id": "commit-message",
+      "kind": "skill",
+      "origin": "local-maintained",
+      "upstream": null,
+      "revision": null,
+      "license": "MIT",
+      "distribution": "included",
+      "path": "skills/commit-message",
+      "local_changes": [
+        "Imported local SKILL.md and agents/openai.yaml without edits"
+      ],
+      "verification": {
+        "level": "static-only",
+        "scope": "Import fingerprints and metadata; Agent behavior checks pending"
+      },
+      "fingerprints": {
+        "skills/commit-message/SKILL.md": "d1d5a49ab150074cb564ea88fe1e67944d254f3cd714f7c24883d1aa9b4b4fba",
+        "skills/commit-message/agents/openai.yaml": "6cc02f7726a504460d636ddec2977e921ebd3bac15912cf4e75dfc9dde28e32c"
+      }
+    },
+    {
+      "id": "project-hygiene",
+      "kind": "skill",
+      "origin": "local-maintained",
+      "upstream": null,
+      "revision": null,
+      "license": "MIT",
+      "license_evidence": "LICENSE (repository-maintained content)",
+      "distribution": "included",
+      "path": "skills/project-hygiene",
+      "local_changes": [
+        "Authored English workflow for architecture-aware placement and task-scoped cleanup under project rules",
+        "Added file-level handoff, candidate dispositions, dry-run boundaries, and reference-check caveats"
+      ],
+      "verification": {
+        "level": "static-and-preparation-checks",
+        "scope": "Skill format and metadata validation; offline preparation copy and nonempty-output protection; independent Agent behavior and automatic selection unverified"
+      },
+      "fingerprints": {
+        "skills/project-hygiene/SKILL.md": "e9cf52a51796ef4f15e6183b5e41fe33133eda04445676784125b51d86a2b5fb",
+        "skills/project-hygiene/agents/openai.yaml": "50f3f05dc91613ab37019fb6a1d1847ed42078e94b0e1250953f1f22acbecf0a"
+      },
+      "design_references": [
+        {
+          "url": "https://github.com/asyrafhussin/agent-skills/blob/main/skills/project-docs/SKILL.md",
+          "use": "Conceptual reference for candidate dispositions; no content vendored",
+          "revision": null
+        },
+        {
+          "url": "https://github.com/CRangelP/codebase-cleanup/blob/main/SKILL.md",
+          "use": "Conceptual reference for entry-point checks and observed-result reporting; no content vendored",
+          "revision": null
+        },
+        {
+          "url": "https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md",
+          "use": "Conceptual reference for explicit output contracts; no content vendored",
+          "revision": null
+        }
+      ]
+    },
+    {
+      "id": "serena",
+      "kind": "mcp",
+      "origin": "upstream",
+      "upstream": {
+        "repository": "https://github.com/oraios/serena",
+        "revision": "949a27ef1e5fda1a6e7b561e777bcece345c6ffd",
+        "tag": "v1.7.0",
+        "revision_evidence": "Upstream tag resolved; installed distribution reports 1.7.0, exact installed commit unknown"
+      },
+      "observed_version": "1.7.0",
+      "license": "MIT",
+      "distribution": "reference-only",
+      "adapters": [
+        "adapters/codex/serena.example.toml",
+        "adapters/codex/serena-conda-tls.example.toml",
+        "adapters/antigravity/mcp_config.example.json"
+      ],
+      "local_changes": [
+        "PATH-based command replaces machine-specific Scoop path in Codex example",
+        "Optional Conda certificate environment override kept separate",
+        "Added Antigravity WSL/Linux MCP template using --context antigravity, absolute binary placeholder, and --open-web-dashboard false"
+      ],
+      "verification": {
+        "level": "configuration-reviewed",
+        "scope": "Installed package version (1.7.0) and Codex/Antigravity wiring inspected; built-in antigravity context checked via CLI on WSL; fresh end-to-end tool calls pending"
+      }
+    },
+    {
+      "id": "serena-utf8-hook",
+      "kind": "hook",
+      "origin": "local-maintained",
+      "upstream": {
+        "repository": "https://github.com/oraios/serena",
+        "path": "src/serena/hooks.py",
+        "revision": null
+      },
+      "license": "MIT (wrapper); MIT (Serena dependency)",
+      "distribution": "included",
+      "path": "hooks/serena",
+      "depends_on": [
+        "serena"
+      ],
+      "local_changes": [
+        "UTF-8 entry wrapper with exception tracebacks; lifecycle policy stays upstream"
+      ],
+      "verification": {
+        "level": "integration-tested",
+        "scope": "Stub tests cover the wrapper. A Codex session exercised startup and reminder hooks alongside Context Mode. SessionEnd cleanup was not independently verified."
+      },
+      "fingerprints": {
+        "hooks/serena/serena-hook-entry.py": "bdceb148d2069b658ec262b638dc0c595256dd3b93033dc2201c9949f513a3ef"
+      }
+    },
+    {
+      "id": "canvas-design",
+      "kind": "skill",
+      "origin": "upstream",
+      "upstream": {
+        "repository": "https://github.com/anthropics/skills",
+        "path": "skills/canvas-design",
+        "revision": "dbd4588f9e1033efb41dad4bef2f7947c8993d44",
+        "revision_evidence": "Local SKILL.md matches Git blob at this revision after LF normalization; supporting assets not compared"
+      },
+      "license": "Apache-2.0 (local LICENSE.txt)",
+      "distribution": "reference-only",
+      "verification": {
+        "level": "source-compared",
+        "scope": "SKILL.md only"
+      },
+      "observed_instruction_blob": "9f63fee82de84cd4230e1d0e322247b61eb4c94c"
+    },
+    {
+      "id": "doc-coauthoring",
+      "kind": "skill",
+      "origin": "upstream",
+      "upstream": {
+        "repository": "https://github.com/anthropics/skills",
+        "path": "skills/doc-coauthoring",
+        "revision": "dbd4588f9e1033efb41dad4bef2f7947c8993d44",
+        "revision_evidence": "Local SKILL.md matches Git blob at this revision after LF normalization; historical install revision unknown"
+      },
+      "license": "not-reviewed (no local per-skill license file)",
+      "distribution": "reference-only",
+      "verification": {
+        "level": "source-compared",
+        "scope": "SKILL.md only"
+      },
+      "observed_instruction_blob": "a5a69839ef4a161131d80b6daef10037a9686f4a"
+    },
+    {
+      "id": "docx",
+      "kind": "skill",
+      "origin": "upstream",
+      "upstream": {
+        "repository": "https://github.com/anthropics/skills",
+        "path": "skills/docx",
+        "revision": null,
+        "revision_evidence": "Upstream repository identified; installed revision not established"
+      },
+      "license": "Proprietary (local LICENSE.txt)",
+      "distribution": "excluded",
+      "reason": "Local license restricts copying/extraction; only metadata and upstream link retained",
+      "verification": {
+        "level": "license-reviewed",
+        "scope": "Local header and license; no code copied"
+      },
+      "observed_instruction_blob": "2951e559989765293b6fbf83942378a3c2d0cba6"
+    },
+    {
+      "id": "humanizer",
+      "kind": "skill",
+      "origin": "upstream",
+      "upstream": {
+        "repository": "https://github.com/blader/humanizer",
+        "path": ".",
+        "revision": null,
+        "revision_evidence": "Upstream identified by project and copyright; current upstream SKILL.md differs from installed 2.8.2"
+      },
+      "observed_version": "2.8.2",
+      "license": "MIT (local LICENSE)",
+      "distribution": "reference-only",
+      "verification": {
+        "level": "source-differs",
+        "scope": "Exact historical base and any local edits unresolved"
+      },
+      "observed_instruction_blob": "f6d973be6d1b283f9622b19397cbe4cbbc3d3cf9"
+    },
+    {
+      "id": "ml-paper-writing",
+      "kind": "skill",
+      "origin": "upstream",
+      "upstream": {
+        "repository": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+        "path": "20-ml-paper-writing/ml-paper-writing",
+        "revision": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+        "revision_evidence": "Local SKILL.md matches Git blob at this revision after LF normalization; templates/references not compared"
+      },
+      "observed_version": "1.2.0",
+      "license": "MIT (local SKILL.md declaration; supporting asset licenses not audited)",
+      "distribution": "reference-only",
+      "verification": {
+        "level": "source-compared",
+        "scope": "SKILL.md only"
+      },
+      "observed_instruction_blob": "2090941c1d1e6b619e5ab32147741546c8dbdb09"
+    },
+    {
+      "id": "security-audit",
+      "kind": "skill",
+      "origin": "upstream",
+      "upstream": {
+        "repository": "https://github.com/cloudflare/security-audit-skill",
+        "path": "skills/security-audit",
+        "revision": "b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6",
+        "revision_evidence": "Installed with skill-installer at this commit and compared every installed file with the upstream skill directory"
+      },
+      "license": "MIT",
+      "license_evidence": "https://github.com/cloudflare/security-audit-skill/blob/b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6/LICENSE",
+      "distribution": "reference-only",
+      "local_changes": [],
+      "verification": {
+        "level": "source-compared",
+        "scope": "All 75 relative paths and Git blob hashes matched without newline normalization. File modes and Agent behavior were not tested."
+      },
+      "observed_instruction_blob": "89cb93dab31ea15a87e178056bfc1885b59272b6"
+    },
+    {
+      "id": "hatch-pet",
+      "kind": "skill",
+      "origin": "upstream",
+      "upstream": {
+        "repository": "https://github.com/openai/skills",
+        "path": "skills/.curated/hatch-pet",
+        "revision": null,
+        "skill_blob": "5f6e79a444d2a1ccb38cec02fa6830c7bb2521ba",
+        "revision_evidence": "Local SKILL.md matches upstream blob; repository commit not pinned"
+      },
+      "enabled_in_local_config": false,
+      "license": "Apache-2.0 (local LICENSE.txt)",
+      "distribution": "reference-only",
+      "verification": {
+        "level": "source-compared",
+        "scope": "SKILL.md only; upstream skills repository now deprecated; do not re-enable automatically"
+      },
+      "observed_instruction_blob": "5f6e79a444d2a1ccb38cec02fa6830c7bb2521ba"
+    },
+    {
+      "id": "codex-system-skills",
+      "kind": "skill-bundle",
+      "origin": "client-managed",
+      "upstream": {
+        "repository": "https://github.com/openai/skills",
+        "revision": null,
+        "revision_evidence": "Historical catalog reference; resolve current distribution through installed Codex"
+      },
+      "members": [
+        "imagegen",
+        "openai-docs",
+        "skill-creator",
+        "skill-installer"
+      ],
+      "license": "Per-component licenses; not re-licensed here",
+      "distribution": "client-managed",
+      "verification": {
+        "level": "inventory-only",
+        "scope": "Local .system directory names"
+      }
+    },
+    {
+      "id": "context-mode",
+      "kind": "plugin",
+      "origin": "upstream",
+      "upstream": {
+        "repository": "https://github.com/mksglu/context-mode",
+        "path": "plugins/claude-code",
+        "revision": "c2cc3fafe45cf28cd3cbe707b96c59efe148126e",
+        "revision_evidence": "The Codex marketplace entry at this checkout points to the bundled plugin. All 37 files listed in its SHA256SUMS matched the installed files."
+      },
+      "observed_version": "2.2.20",
+      "plugin_id": "context-mode@context-mode",
+      "license": "Elastic License 2.0 (ELv2)",
+      "license_evidence": "https://github.com/mksglu/context-mode/blob/c2cc3fafe45cf28cd3cbe707b96c59efe148126e/plugins/claude-code/LICENSE",
+      "distribution": "reference-only",
+      "local_changes": [],
+      "verification": {
+        "level": "integration-tested",
+        "scope": "Codex on Windows with Serena 1.7.0. Checked plugin discovery, hooks, shell execution, search over indexed output and current-session recall. See docs/verification.md for limits."
+      }
+    },
+    {
+      "id": "codex-runtime-plugins",
+      "kind": "plugin-bundle",
+      "origin": "client-managed",
+      "upstream": {
+        "documentation": "https://developers.openai.com/plugins",
+        "revision": null
+      },
+      "license": "Per-plugin terms; not re-licensed here",
+      "distribution": "client-managed",
+      "verification": {
+        "level": "inventory-only",
+        "scope": "Enabled config entries, not service connectivity"
+      }
+    },
+    {
+      "id": "desktop-node-repl",
+      "kind": "runtime-integration",
+      "origin": "client-managed",
+      "upstream": null,
+      "license": "Client distribution terms",
+      "distribution": "excluded",
+      "reason": "Desktop-owned executable, IPC variables, and versioned internal paths; re-establish through the client",
+      "verification": {
+        "level": "inventory-only",
+        "scope": "MCP entry inspected; executable not redistributed"
+      }
+    },
+    {
+      "id": "desktop-notify",
+      "kind": "runtime-integration",
+      "origin": "client-managed",
+      "upstream": null,
+      "license": "Client distribution terms",
+      "distribution": "excluded",
+      "reason": "Desktop turn-ended notification points to a client-owned executable; let the client manage it",
+      "verification": {
+        "level": "inventory-only",
+        "scope": "Notify command inspected; executable not redistributed"
+      }
+    }
+  ]
+}

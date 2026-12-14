@@ -1,0 +1,6 @@
+# OPTIONAL: merge into the Serena server only when inherited Conda certificate
+# variables cause a verified TLS failure. This does not disable TLS verification.
+[mcp_servers.serena.env]
+UV_SYSTEM_CERTS = "true"
+SSL_CERT_FILE = ""
+SSL_CERT_DIR = ""

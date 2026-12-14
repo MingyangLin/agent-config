@@ -1,0 +1,42 @@
+{
+  "context-mode-antigravity": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node ./scripts/context_mode_antigravity_hook.mjs",
+        "timeout": 10
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node ./scripts/context_mode_antigravity_hook.mjs",
+        "timeout": 10
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "run_command|read_file|read_url_content|call_mcp_tool|.*context-mode.*|.*context_mode.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./scripts/context_mode_antigravity_hook.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "run_command|edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./scripts/context_mode_antigravity_hook.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

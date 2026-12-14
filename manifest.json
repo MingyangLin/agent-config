@@ -105,16 +105,18 @@
       "adapters": [
         "adapters/codex/serena.example.toml",
         "adapters/codex/serena-conda-tls.example.toml",
-        "adapters/antigravity/mcp_config.example.json"
+        "adapters/antigravity/mcp_config.example.json",
+        "adapters/antigravity/serena-plugin.mcp_config.example.json"
       ],
       "local_changes": [
         "PATH-based command replaces machine-specific Scoop path in Codex example",
         "Optional Conda certificate environment override kept separate",
-        "Added Antigravity WSL/Linux MCP template using --context antigravity, absolute binary placeholder, and --open-web-dashboard false"
+        "Added a Serena MCP template for Antigravity on Linux with --context antigravity, an absolute executable path placeholder, and --open-web-dashboard false",
+        "Added Antigravity Windows plugin MCP template omitting --project-from-cwd and setting --open-web-dashboard false"
       ],
       "verification": {
-        "level": "configuration-reviewed",
-        "scope": "Installed package version (1.7.0) and Codex/Antigravity wiring inspected; built-in antigravity context checked via CLI on WSL; fresh end-to-end tool calls pending"
+        "level": "integration-tested",
+        "scope": "Inspected Serena 1.7.0 and the Codex and Antigravity configuration. On Linux, the CLI check confirmed the built-in antigravity context. Live MCP calls on Linux remain unverified. See docs/verification.md for the test environment. On Windows, Antigravity ran agent-config_serena activate_project and get_current_config alongside Context Mode."
       }
     },
     {
@@ -141,6 +143,39 @@
       },
       "fingerprints": {
         "hooks/serena/serena-hook-entry.py": "bdceb148d2069b658ec262b638dc0c595256dd3b93033dc2201c9949f513a3ef"
+      }
+    },
+    {
+      "id": "serena-antigravity-hook",
+      "kind": "hook",
+      "origin": "local-maintained",
+      "upstream": null,
+      "revision": null,
+      "license": "MIT",
+      "license_evidence": "LICENSE (repository-maintained content)",
+      "distribution": "included",
+      "path": "adapters/antigravity",
+      "depends_on": [
+        "serena"
+      ],
+      "adapters": [
+        "adapters/antigravity/plugin.example.json",
+        "adapters/antigravity/hooks.json"
+      ],
+      "local_changes": [
+        "Added privacy-clean Antigravity plugin manifest template (plugin.example.json)",
+        "Implemented Antigravity native camelCase SessionStart, PostToolUse, and PreInvocation hooks for Serena",
+        "Leaves non-Serena call_mcp_tool calls (including Context Mode) and external file/search paths outside project_dir (such as security-audit skill docs and temp packets) uncounted"
+      ],
+      "verification": {
+        "level": "integration-tested",
+        "scope": "Live Antigravity SessionStart, PostToolUse external-path exclusion, and PreInvocation hook firing observed on Windows alongside agent-config_serena; unit tests cover state tracking, dot-sanitized IDs, external-path exclusion, and Context Mode coexistence"
+      },
+      "fingerprints": {
+        "adapters/antigravity/plugin.example.json": "74935a89a687dd3cd5c1b86c35e0dfeb6af313c59026508f325524138915698d",
+        "adapters/antigravity/hooks.json": "9f33839e88623b7a46b8de22a1014a7a243c55f30c6aa4d75064625f4c456777",
+        "adapters/antigravity/scripts/serena_antigravity_hook.py": "074c78eb30ab01b797249ffcfdfabfca97269329459e7d2bb971128eb4a709e9",
+        "adapters/antigravity/serena-plugin.mcp_config.example.json": "98a4f7218104483d895460020ccc6f7f687a194a049be35470a4e20fe83d4392"
       }
     },
     {
@@ -252,7 +287,7 @@
       "local_changes": [],
       "verification": {
         "level": "source-compared",
-        "scope": "All 75 relative paths and Git blob hashes matched without newline normalization. File modes and Agent behavior were not tested."
+        "scope": "All 75 relative paths and Git blob hashes matched without newline normalization in Codex and byte-for-byte in the Windows Antigravity agent-config plugin (discovered in a fresh session; 37 KB SKILL.md and 25.5 KB DIFF-REVIEW.md readable with the Context Mode hook exemption). Windows script checks passed for advise.cjs, diff-review/build-packet.cjs --head WORKTREE, and 10 of 16 test suites; Windows/Antigravity limits observed for diff-review/build-packet.test.cjs (49/54 passed, 5 Windows NTFS filename/filemode/symlink failures), delegate/omp-source.py (POSIX os.O_DIRECTORY), delegate/run-agents.cjs (no antigravity preset; POSIX test shims), attack-classes.test.cjs (expects skill inside Git checkout), and path-separator test regexes. File modes, Codex discovery, multi-agent delegation self-tests, and live Agent-driven audit behavior remain pending; see docs/verification.md."
       },
       "observed_instruction_blob": "89cb93dab31ea15a87e178056bfc1885b59272b6"
     },
@@ -316,7 +351,45 @@
       "local_changes": [],
       "verification": {
         "level": "integration-tested",
-        "scope": "Codex on Windows with Serena 1.7.0. Checked plugin discovery, hooks, shell execution, search over indexed output and current-session recall. See docs/verification.md for limits."
+        "scope": "Codex on Windows with Serena 1.7.0 (plugin discovery, hooks, shell execution, search over indexed output, and current-session recall). Also verified unmodified 2.2.20 bundle (37 SHA256SUMS entries) on Windows Antigravity via context-mode-antigravity-adapter alongside Serena 1.7.0, including live restarted --agent qwen MCP + hooks, cross-restart ctx_resume, and multi-turn reactive-wakeup prompt deduplication. Pending checks include fresh installs, Codex restores across restarts, and integration on Linux and in other clients. See context-mode-antigravity-adapter and docs/verification.md for full scope and limits."
+      }
+    },
+    {
+      "id": "context-mode-antigravity-adapter",
+      "kind": "adapter",
+      "origin": "local-maintained",
+      "upstream": null,
+      "revision": null,
+      "license": "MIT",
+      "license_evidence": "LICENSE (repository-maintained adapter; upstream Context Mode bundle installed separately under ELv2)",
+      "distribution": "included",
+      "path": "adapters/antigravity/context-mode",
+      "depends_on": [
+        "context-mode"
+      ],
+      "adapters": [
+        "adapters/antigravity/context-mode/plugin.example.json",
+        "adapters/antigravity/context-mode/mcp_config.example.json",
+        "adapters/antigravity/context-mode/hooks.json"
+      ],
+      "local_changes": [
+        "Added Antigravity MCP launcher delegating to --agent qwen (matching hooks), injecting active workspace and sessionId via _meta (with shared os.tmpdir() fallback when PLUGIN_DATA is unset), resolving Scoop/SCOOP_GLOBAL/ProgramData Git Bash PATH, line-buffering child stdout to prevent mid-line interleaving with synthetic replies, forwarding SIGINT/SIGTERM and removing listeners before signal re-raise, handling EPIPE cleanly, forwarding empty JSON-RPC batches [], and blocking ctx_upgrade requests, notifications, and JSON-RPC batch arrays (with standard JSON-RPC -32600 errors for non-tools/call siblings)",
+        "Added Antigravity hook adapter translating camelCase events to upstream --agent qwen PreToolUse enforcement with empty-stdout pass-through (avoiding {} hard-deny and allow auto-approval), PostToolUse result and anchored non-zero exit-code translation to PostToolUseFailure (normalizing negative Windows exit codes to unsigned 32-bit values and preserving exit headers alongside payload.error), PreInvocation reactive-wakeup prompt hash deduplication, and SKILL.md/rule (.agent and .agents)/~/.gemini/antigravity/mcp/audio-video exemptions with single-call call_mcp_tool(..., Arguments=...) and StartLine/EndLine hint rewrites",
+        "Added Antigravity skill wrappers pointing to context-mode_context-mode"
+      ],
+      "verification": {
+        "level": "integration-tested",
+        "scope": "Live Windows Antigravity sessions verified plugin discovery, restarted --agent qwen MCP unification in ctx_doctor/ctx_stats, PreToolUse denials with single-call call_mcp_tool(..., Arguments=...) rewrites (curl, unranged 20.5 KB, 23.3 KB, and 43.9 KB reads) and empty-stdout pass-through (ordinary shell, ranged read, 37 KB security-audit/SKILL.md, 25.5 KB DIFF-REVIEW.md, ~/.gemini/antigravity/mcp/ schemas, Serena and Context Mode MCP calls), PostToolUse edit journaling and positive/negative run_command exit translation to toolerr/open_errors (including exit 1, exit 7, and exit -1 -> 4294967295), live multi-turn main-session PreInvocation reactive-wakeup prompt dedup (3 consecutive async wakeups suppressed, SHA-256-only state), cross-restart ctx_resume after a full Antigravity restart, and ctx_execute (Git Bash 3,000-line log compression + ctx_search needle recovery, PowerShell, and JS CTX_FILE)/index/search/upgrade-guard alongside Serena with zero hook-errors. Isolated unit tests and E2E tests against the real upstream 2.2.20 bundle also verified truncated and explicit-error non-zero exits, stdout anti-spoofing, ~/.gemini/antigravity/mcp/ (with brain/ non-exempt), audio/video, and .agent/ exemptions, StartLine/EndLine rewrites, multi-workspace switching, os.tmpdir() fallback without PLUGIN_DATA, chunked stdout non-interleaving, empty [] batch forwarding, and ctx_upgrade notification and mixed batch guards; fresh installs and POSIX SIGTERM launcher test execution remain pending."
+      },
+      "fingerprints": {
+        "adapters/antigravity/context-mode/plugin.example.json": "021c88b7a7cd01890bb6303eff0cfbbd2cd3b6df9cea3640c0dd2f94d98b2e91",
+        "adapters/antigravity/context-mode/mcp_config.example.json": "6cc590ee8f5573cd4594af5e5ba8f1c52c4f596bc8776cd47c8824396633acf8",
+        "adapters/antigravity/context-mode/hooks.json": "c3f2335addd3d0638a7c19e6b598c58528806e2efe00b738e10089074f470806",
+        "adapters/antigravity/context-mode/scripts/context_mode_mcp_launcher.mjs": "65bc3c318ffbf061d14c4a574fb3e133e8c96447af102ef5d6b9b16e141a7865",
+        "adapters/antigravity/context-mode/scripts/context_mode_antigravity_hook.mjs": "a2c61e4ddad964964ef8418cc06dd5e9d81666e5beff34e9ecffe833bf3c414d",
+        "adapters/antigravity/context-mode/skills/ctx-doctor/SKILL.md": "5a1ad320509f3c2b5b0a4bcdd1af5924181c2f135c3e031b3ce2c1e442e62122",
+        "adapters/antigravity/context-mode/skills/ctx-stats/SKILL.md": "d1dafce1dcaa8461925d121a286bdcdb107bd4a42d47bee0e07ff9a7610c20dd",
+        "adapters/antigravity/context-mode/skills/ctx-upgrade/SKILL.md": "ab677b0e7081b27383e55c911896b3ebbd5b2d7b8cf9861eae60436c9818ed83"
       }
     },
     {

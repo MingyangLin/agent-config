@@ -4,8 +4,9 @@
 
 My Agent configuration and workflow collection: locally maintained skills,
 MCP setup, hooks, and selected Codex preferences, with upstream attribution.
-The current baseline is Codex on Windows, with an initial Antigravity adapter
-for WSL/Linux; other clients are not yet validated.
+The primary setup is Codex on Windows. Antigravity adapters cover Serena MCP
+on Linux and native plugins for Serena MCP, hooks, and Context Mode on Windows.
+Other clients have not yet been tested.
 
 ## What's here
 
@@ -15,9 +16,10 @@ for WSL/Linux; other clients are not yet validated.
 | [Commit Message](docs/commit-message.md) | Inspect Git changes and draft a commit message without changing the repository | Included local skill |
 | [Project Hygiene](skills/project-hygiene/SKILL.md) | Follow project rules, organize files, clean disposable outputs, and report file changes | Included local skill |
 | [Serena MCP (Codex)](adapters/codex/serena.example.toml) | Semantic code tools using the upstream Serena server on Codex | Configuration fragment; install upstream separately |
-| [Serena MCP (Antigravity / WSL)](adapters/antigravity/mcp_config.example.json) | Semantic code tools using Serena's `antigravity` context on WSL/Linux | JSON configuration fragment; install upstream separately |
+| [Serena MCP (Antigravity on Linux)](adapters/antigravity/mcp_config.example.json) | Use Serena's `antigravity` context for semantic code tools | JSON configuration fragment. Install Serena separately. |
 | [Serena hooks](hooks/serena/README.md) | UTF-8 wrapper and Codex lifecycle/reminder wiring | Wrapper included; policy implemented upstream |
-| [Context Mode](docs/setup.md#context-mode-on-windows) | Process large command outputs locally and search them alongside Serena | Optional Codex plugin installed from its upstream marketplace |
+| [Context Mode](docs/setup.md#context-mode-on-windows) | Process large command outputs locally and search them alongside Serena | Optional Codex plugin installed from its upstream marketplace; [Antigravity adapter](adapters/antigravity/context-mode/README.md) included |
+| [Antigravity adapters](adapters/antigravity/README.md) | Configure Serena MCP on Linux or native plugins for Serena MCP, hooks, and Context Mode on Windows | Local adapters included. Install upstream components separately. |
 | [Codex preferences](adapters/codex/preferences.example.toml) | Selected model, memory, and workflow preferences | Optional fragment |
 | [Third-party catalog](docs/catalog.md) | Skills and client-managed plugins used in the local setup | References and status; third-party payloads are not bundled |
 
@@ -45,9 +47,9 @@ agent-config/
 ├── instructions/           # Reusable instructions for agents
 ├── skills/                 # Locally maintained skill payloads
 ├── hooks/                  # Local wrappers and integration notes
-├── adapters/               # Optional client-specific configuration fragments
+├── adapters/               # Optional client-specific configuration and hook adapters
 │   ├── codex/              # Codex TOML fragments
-│   └── antigravity/        # Antigravity JSON MCP fragment (WSL/Linux)
+│   └── antigravity/        # Antigravity Linux MCP fragment and Windows plugin adapters
 ├── scripts/                # Offline configuration preparation
 ├── docs/                   # Catalog, setup, compatibility, validation
 ├── THIRD_PARTY_NOTICES.md
@@ -76,9 +78,11 @@ in the [catalog](docs/catalog.md); their installation is separate.
 
 ## Status and development
 
-The [verification notes](docs/verification.md) cover helper tests and checks
-of Serena and Context Mode in the same Windows Codex session. Installation on
-a clean machine and systematic tests of skill selection remain pending. The
+The [verification notes](docs/verification.md) cover helper tests, checks
+of Serena and Context Mode in the same Windows Codex session, and live Windows
+Antigravity plugin discovery, MCP tool calls, and hook enforcement alongside
+Serena. Clean installations, live Antigravity MCP calls on Linux, and
+systematic tests of skill selection remain pending. The
 [compatibility table](docs/compatibility.md) separates component portability
 from actual client validation.
 

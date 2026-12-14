@@ -3,8 +3,9 @@
 [English](README.md) | **简体中文**
 
 我的 Agent 配置与工作流集合，包含本地维护的 skills、MCP 配置、hooks 和
-部分 Codex 偏好，并记录第三方上游来源。当前主要基于 Windows 上的 Codex 整理，并新增了面向 WSL/Linux 的
-Antigravity 适配模板；其他客户端尚未验证。
+部分 Codex 偏好，并记录第三方上游来源。主要使用环境是 Windows 上的 Codex。
+仓库还提供 Antigravity 适配，Linux 版使用 Serena MCP，Windows 版通过原生插件
+接入 Serena MCP、hooks 和 Context Mode。其他客户端尚未验证。
 
 ## 包含内容
 
@@ -14,9 +15,10 @@ Antigravity 适配模板；其他客户端尚未验证。
 | [Commit Message](docs/commit-message.md) | 只读检查 Git 修改并生成提交消息 | 收录本地维护的 skill |
 | [Project Hygiene](skills/project-hygiene/SKILL.md) | 优先遵守项目约定，整理文件、清理临时产物，并返回文件变更与保留清单 | 收录本地维护的英文 skill |
 | [Serena MCP（Codex）](adapters/codex/serena.example.toml) | 在 Codex 中使用上游 Serena 提供语义代码工具 | 收录配置片段，上游单独安装 |
-| [Serena MCP（Antigravity / WSL）](adapters/antigravity/mcp_config.example.json) | 在 WSL/Linux 的 Antigravity 中使用 Serena 的 `antigravity` context | 收录 JSON 配置片段，上游单独安装 |
+| [Serena MCP（Linux 上的 Antigravity）](adapters/antigravity/mcp_config.example.json) | 使用 Serena 的 `antigravity` 上下文提供语义代码工具 | 收录 JSON 配置片段，需单独安装 Serena |
 | [Serena hooks](hooks/serena/README.md) | UTF-8 包装与 Codex 生命周期、提醒事件接线 | 收录包装脚本，策略仍由上游实现 |
-| [Context Mode](docs/setup.md#context-mode-on-windows) | 在本地处理和检索大量命令输出，可与 Serena 搭配使用 | 可选 Codex 插件，从上游插件市场单独安装 |
+| [Context Mode](docs/setup.md#context-mode-on-windows) | 在本地处理和检索大量命令输出，可与 Serena 搭配使用 | 可选 Codex 插件，从上游插件市场单独安装；收录 [Antigravity 适配层](adapters/antigravity/context-mode/README.md) |
+| [Antigravity 适配](adapters/antigravity/README.md) | 在 Linux 上配置 Serena MCP，或在 Windows 上通过原生插件接入 Serena MCP、hooks 和 Context Mode | 收录本地适配文件，上游组件单独安装 |
 | [Codex 偏好](adapters/codex/preferences.example.toml) | 部分模型、记忆和工作流偏好 | 可选配置片段 |
 | [第三方组件目录](docs/catalog.md) | 本地使用的 skills 和客户端管理的插件 | 登记来源与状态，不打包第三方内容 |
 
@@ -42,9 +44,9 @@ agent-config/
 ├── instructions/           # 可跨 Agent 复用的指令
 ├── skills/                 # 本地维护的技能内容
 ├── hooks/                  # 包装脚本与集成说明
-├── adapters/               # 可选的客户端专属配置片段
+├── adapters/               # 可选的客户端专属配置与 hook 适配
 │   ├── codex/              # Codex TOML 片段
-│   └── antigravity/        # Antigravity JSON MCP 片段（WSL/Linux）
+│   └── antigravity/        # Antigravity Linux MCP 片段与 Windows 插件适配层
 ├── scripts/                # 离线配置准备
 ├── docs/                   # 目录、配置、兼容性和验证记录
 ├── THIRD_PARTY_NOTICES.md
@@ -69,8 +71,10 @@ hooks 为可选项。第三方 skills 的上游链接及可用的固定版本见
 
 ## 当前状态与开发
 
-[验证记录](docs/verification.md) 包含辅助脚本测试，以及 Windows 上同一 Codex 会话中
-Serena 与 Context Mode 的共存测试。尚未验证全新环境安装，也未系统测试技能的自动选择。
+[验证记录](docs/verification.md) 包含辅助脚本测试、Windows 上同一 Codex 会话中
+Serena 与 Context Mode 的共存测试，以及 Windows Antigravity 新会话中的插件发现、
+MCP 实测调用和 hook 拦截验证。全新环境安装、Linux 上 Antigravity 的 MCP 实际调用
+以及技能的自动选择尚未验证。
 [兼容性表](docs/compatibility.md) 区分内容可复用性和客户端实测状态。
 
 验证工具和测试数据在本地维护，不随配置集合发布；修改组件后仍需重新验证。

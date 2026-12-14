@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "context-mode": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/context_mode_mcp_launcher.mjs"
+      ]
+    }
+  }
+}

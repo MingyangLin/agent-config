@@ -44,6 +44,8 @@ a client configuration format or a complete dependency lock.
 
 For `security-audit`, the comparison used the relative path and Git blob hash
 of every file as installed. The skill requires Node.js 18 or later and Git.
+See [Antigravity setup](setup.md#antigravity-on-windows) for Windows and
+Antigravity delegation limits.
 Other source comparisons cover only `SKILL.md` after normalizing CRLF to LF.
 Those checks leave the original installation revision and supporting files unverified.
 
@@ -76,6 +78,10 @@ index output and retrieve specific lines. Both inspect shell calls. The tested
 [plugin matchers](https://github.com/mksglu/context-mode/blob/c2cc3fafe45cf28cd3cbe707b96c59efe148126e/plugins/claude-code/.codex-plugin/hooks.json)
 cover shell commands, patches and Context Mode tools, leaving Serena MCP calls
 outside those matchers. Keep indexes, session data and plugin caches local.
+For Antigravity on Windows (where upstream Context Mode marks Antigravity
+unsupported), see the repository-maintained adapter in
+[`adapters/antigravity/context-mode/`](../adapters/antigravity/context-mode/README.md)
+and [Antigravity setup](setup.md#antigravity-on-windows).
 
 ## Client-managed skills and plugins
 
